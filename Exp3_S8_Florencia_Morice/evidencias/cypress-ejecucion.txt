@@ -1,0 +1,65 @@
+
+> fitness-exp3-s8-florencia-morice@1.0.0 cypress:run
+> cypress run
+
+
+============================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.5.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v26.5.0 (/opt/homebrew/Cellar/node/26.5.0/bin/node)                            │
+  │ Specs:          1 found (rumbo.cy.js)                                                          │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  rumbo.cy.js                                                                     (1 of 1)
+
+
+  Aplicación Fitness
+    ✓ muestra el título, el mensaje principal y el enlace de la página de inicio (527ms)
+    ✓ muestra exactamente seis tarjetas en el catálogo (102ms)
+    ✓ abre el detalle de Cardio inicial y muestra sus datos principales (226ms)
+    ✓ muestra los tres ejercicios de Cardio inicial y el total de calorías (81ms)
+
+
+  4 passing (1s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     rumbo.cy.js                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+============================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  rumbo.cy.js                              00:01        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:01        4        4        -        -        -  
+
