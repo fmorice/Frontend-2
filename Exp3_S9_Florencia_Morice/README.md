@@ -1,10 +1,10 @@
-# Fitness | Aplicación de entrenamientos
+# Lecturas para Todos | Sistema de consulta de biblioteca
 
-Proyecto correspondiente a la **Semana 8** de la asignatura **Desarrollo Frontend II**.
+Proyecto correspondiente a la Semana 9 de la asignatura Desarrollo Frontend II.
 
-Fitness es una aplicación web que permite explorar distintos entrenamientos físicos, consultar su duración, categoría y nivel de dificultad, y conocer los ejercicios que componen cada sesión junto con sus repeticiones y calorías estimadas.
+**Lecturas para Todos** es una aplicación web que permite consultar el catálogo de libros de una biblioteca, revisar sus características y conocer la información de los préstamos registrados. También permite identificar las copias disponibles y los usuarios que mantienen libros prestados.
 
-En esta etapa se desarrolló una aplicación orientada al seguimiento de entrenamientos, integrando servicios REST y GraphQL. También se incorporaron pruebas unitarias, pruebas de integración, pruebas End-to-End, simulación de API mediante MSW y revisión de código con ESLint.
+En esta etapa se desarrolló una aplicación con React, integrando servicios REST y GraphQL, administración de estado global con Redux Toolkit y navegación mediante React Router. Además, se incorporaron pruebas unitarias, pruebas de integración, pruebas End-to-End, simulación de API mediante MSW y revisión de código con ESLint.
 
 ## Tecnologías utilizadas
 
@@ -12,12 +12,13 @@ En esta etapa se desarrolló una aplicación orientada al seguimiento de entrena
 - **JavaScript:** lógica y funcionalidades de la aplicación.
 - **Create React App:** configuración y ejecución del proyecto.
 - **React Router:** navegación entre las páginas mediante HashRouter.
-- **JSON Server:** simulación de una API REST para consultar los entrenamientos.
-- **GraphQL:** consulta de ejercicios, repeticiones y calorías estimadas.
-- **CSS:** estilos y diseño responsivo.
+- **React Redux y Redux Toolkit:** administración del estado global de la biblioteca.
+- **JSON Server:** simulación de una API REST para consultar libros, usuarios y préstamos.
+- **GraphQL:** consulta de detalles de libros, disponibilidad de copias y usuarios con préstamos activos.
+- **Bootstrap 5 y CSS:** estilos y diseño responsivo.
 - **Jest:** ejecución de pruebas automatizadas.
 - **React Testing Library:** pruebas de componentes y funcionalidades.
-- **MSW (Mock Service Worker):** simulación de respuestas de las API REST y GraphQL durante las pruebas.
+- **MSW (Mock Service Worker):** simulación de respuestas de las API durante las pruebas.
 - **Cypress:** automatización de pruebas End-to-End.
 - **ESLint:** revisión de código y detección de errores.
 
@@ -31,19 +32,19 @@ Para ejecutar el proyecto localmente se necesita:
 
 ## Instalación
 
-1. Clonar el repositorio:
+Clonar el repositorio:
 
 ```bash
 git clone https://github.com/fmorice/Frontend-2.git
 ```
 
-2. Ingresar a la carpeta del proyecto:
+Ingresar a la carpeta del proyecto:
 
 ```bash
-cd Frontend-2/Exp3_S8_Florencia_Morice
+cd Frontend-2/Exp3_S9_Florencia_Morice
 ```
 
-3. Instalar las dependencias:
+Instalar las dependencias:
 
 ```bash
 npm install
@@ -51,7 +52,7 @@ npm install
 
 ## Ejecución local
 
-Para ejecutar la aplicación con sus servicios locales se deben iniciar tres procesos en terminales independientes, todos desde la carpeta `Exp3_S8_Florencia_Morice`.
+Para ejecutar la aplicación con sus servicios locales se deben iniciar tres procesos en terminales independientes, todos desde la carpeta `Exp3_S9_Florencia_Morice`.
 
 ### 1. Iniciar la API REST
 
@@ -63,9 +64,11 @@ El servidor REST se ejecuta en:
 
 `http://localhost:3001`
 
-Los entrenamientos se consultan mediante:
+Los recursos disponibles son:
 
-`http://localhost:3001/entrenamientos`
+- `http://localhost:3001/libros`
+- `http://localhost:3001/usuarios`
+- `http://localhost:3001/prestamos`
 
 Los datos se encuentran almacenados en el archivo `db.json`.
 
@@ -79,7 +82,14 @@ El servidor GraphQL se ejecuta en:
 
 `http://localhost:4000/graphql`
 
-Permite consultar los ejercicios asociados a cada entrenamiento mediante su identificador, incluyendo nombre, repeticiones y calorías estimadas.
+Permite consultar los detalles de un libro mediante su identificador, incluyendo:
+
+- Información general del libro.
+- Total de copias.
+- Copias prestadas.
+- Copias disponibles.
+- Usuarios con préstamos activos.
+- Fechas de préstamo y devolución.
 
 ### 3. Iniciar la aplicación React
 
@@ -97,59 +107,68 @@ Si el puerto 3000 está ocupado, se puede utilizar otro puerto disponible y abri
 
 ## Funcionalidades principales
 
-- Visualización de entrenamientos destacados.
-- Catálogo con seis entrenamientos.
-- Consulta de duración, categoría, nivel y descripción.
-- Consulta de ejercicios mediante GraphQL.
-- Visualización de repeticiones y calorías estimadas por ejercicio.
-- Cálculo y visualización del total estimado de calorías por entrenamiento.
+- Visualización de la página de inicio de la biblioteca.
+- Catálogo de nueve libros.
+- Filtrado de libros por género.
+- Visualización de un máximo de diez libros por género.
+- Consulta de autor, ISBN, género y descripción.
+- Visualización del total de copias de cada libro.
+- Consulta de copias prestadas y disponibles.
+- Consulta de usuarios que mantienen préstamos activos.
+- Visualización de fechas de préstamo y devolución.
+- Página de consulta de préstamos con información de usuarios y libros.
 - Navegación entre páginas mediante React Router.
+- Administración del estado global mediante Redux Toolkit.
 - Diseño adaptable a distintos tamaños de pantalla.
 - Indicadores de carga y mensajes de error.
 - Opción para reintentar las consultas cuando ocurre un problema de conexión.
-- Datos locales de respaldo cuando los servicios no están disponibles.
 - Página 404 para rutas no encontradas.
 
-## Entrenamientos disponibles
+La aplicación es de consulta y no requiere autenticación ni permite modificar registros.
 
-| Entrenamiento | Duración | Categoría | Nivel |
-|---|---:|---|---|
-| Cardio inicial | 30 min | Cardio | Principiante |
-| Fuerza total | 45 min | Fuerza | Intermedio |
-| Yoga y flexibilidad | 25 min | Flexibilidad | Principiante |
-| HIIT intenso | 35 min | Cardio | Avanzado |
-| Piernas y glúteos | 40 min | Fuerza | Intermedio |
-| Movilidad corporal | 20 min | Flexibilidad | Principiante |
+## Libros disponibles
+
+| Libro | Autor | Género |
+|---|---|---|
+| El jardín de las lunas | Clara Montes | Fantasía |
+| La torre de cristal verde | Nicolás Arce | Fantasía |
+| El mapa de los susurros | Irene Valdés | Fantasía |
+| Órbita de papel | Mateo Ríos | Ciencia ficción |
+| El archivo de las estrellas | Lucía Beltrán | Ciencia ficción |
+| Mañana en Europa | Tomás Neri | Ciencia ficción |
+| La última llave del puerto | Elena Prado | Misterio |
+| Sombras en la estación | Bruno Salvatierra | Misterio |
+| El reloj de la plaza | Marina Soler | Misterio |
 
 ## Rutas de navegación
 
-La aplicación utiliza `HashRouter` para gestionar la navegación.
+La aplicación utiliza HashRouter para gestionar la navegación.
 
 | Ruta | Descripción |
 |---|---|
 | `#/` | Página de inicio |
-| `#/entrenamientos` | Catálogo de entrenamientos |
-| `#/entrenamientos/:id` | Detalle de un entrenamiento |
+| `#/libros` | Catálogo de libros |
+| `#/libros/:id` | Detalle de un libro |
+| `#/prestamos` | Consulta de préstamos |
 | Otras rutas | Página de error 404 |
 
 ## Pruebas automatizadas
 
 Se implementaron pruebas unitarias y de integración utilizando Jest, React Testing Library y MSW.
 
-MSW permite interceptar las solicitudes HTTP y GraphQL y entregar respuestas simuladas, incluyendo escenarios exitosos y situaciones de error.
+MSW permite interceptar las solicitudes HTTP y entregar respuestas simuladas, incluyendo escenarios exitosos y situaciones de error.
 
 Las pruebas consideran:
 
-- Carga de entrenamientos desde la API REST.
-- Visualización de entrenamientos destacados.
+- Carga de libros desde la API REST.
 - Visualización del catálogo completo.
-- Consulta de ejercicios mediante GraphQL.
-- Visualización de repeticiones y calorías estimadas.
-- Cálculo del total de calorías.
+- Visualización de autor, ISBN y disponibilidad.
+- Filtrado por género.
+- Límite de libros por género.
+- Consulta de detalles mediante GraphQL.
+- Visualización de usuarios con préstamos activos.
+- Consulta de préstamos y datos de usuarios.
 - Manejo de errores de conexión.
-- Respuestas HTTP no exitosas.
-- Respuestas inválidas.
-- Datos de respaldo.
 - Reintento de solicitudes.
 - Navegación y página de error 404.
 
@@ -171,14 +190,14 @@ En la última ejecución se obtuvieron los siguientes resultados:
 
 | Indicador | Resultado |
 |---|---:|
-| Suites aprobadas | 2 de 2 |
-| Pruebas aprobadas | 26 de 26 |
-| Statements | 90,97% |
-| Branches | 84,90% |
-| Functions | 94,87% |
-| Lines | 90,98% |
+| Suites aprobadas | 1 de 1 |
+| Pruebas aprobadas | 16 de 16 |
+| Statements | 81,37 % |
+| Branches | 55,92 % |
+| Functions | 89,28 % |
+| Lines | 82,79 % |
 
-Los resultados obtenidos superan el mínimo de cobertura del 70% en Statements, Functions y Lines. La cobertura de Branches también supera ese mínimo, alcanzando un 84,90%.
+La cobertura de instrucciones, funciones y líneas supera el mínimo del 70 % solicitado para la evaluación.
 
 ## Pruebas End-to-End con Cypress
 
@@ -198,12 +217,13 @@ npm run cypress:run
 
 Las pruebas End-to-End verifican los siguientes escenarios:
 
-1. **Página de inicio:** comprobar que se visualice el título y el acceso a los entrenamientos.
-2. **Catálogo:** verificar que aparezcan los seis entrenamientos.
-3. **Detalle:** comprobar que se pueda ingresar a un entrenamiento y visualizar sus ejercicios.
-4. **Ejercicios y calorías:** comprobar la visualización de los ejercicios y del total estimado de calorías.
+1. Página de inicio: comprobar que se visualice el título y el acceso al catálogo.
+2. Catálogo: verificar que aparezcan los nueve libros.
+3. Filtro: comprobar que se puedan filtrar los libros por género.
+4. Detalle: comprobar que se pueda ingresar a un libro y visualizar sus datos y préstamos activos.
+5. Préstamos: verificar la información de los usuarios, libros, fechas y estados.
 
-En la última ejecución, los cuatro escenarios finalizaron correctamente.
+En la última ejecución, los cinco escenarios finalizaron correctamente.
 
 ## Revisión de código con ESLint
 
@@ -227,14 +247,16 @@ npm run build
 
 El comando genera la carpeta `build/`, que contiene los archivos estáticos necesarios para publicar el frontend.
 
-La compilación de producción finalizó correctamente.
+La compilación de producción finalizó correctamente y se configuró la ruta de publicación:
+
+`/Frontend-2/Exp3_S9_Florencia_Morice/`
 
 ## Consideraciones sobre las API y el despliegue
 
 La aplicación utiliza dos servicios locales:
 
-- **API REST:** permite consultar el catálogo de entrenamientos.
-- **API GraphQL:** permite consultar los detalles y ejercicios de cada entrenamiento.
+- **API REST:** permite consultar el catálogo de libros, usuarios y préstamos.
+- **API GraphQL:** permite consultar los detalles de los libros, disponibilidad de copias y usuarios con préstamos activos.
 
 Los servidores se ejecutan localmente durante el desarrollo.
 
@@ -242,15 +264,22 @@ Para que las consultas funcionen desde una aplicación publicada en Internet, es
 
 GitHub Pages permite alojar el frontend estático, pero no ejecutar los servidores Node.js.
 
+Por lo tanto, la publicación del frontend y el alojamiento de las API son procesos independientes.
+
 ## Estructura del proyecto
 
 ```text
-Exp3_S8_Florencia_Morice/
+Exp3_S9_Florencia_Morice/
 │
 ├── cypress/
 │   ├── e2e/
 │   ├── fixtures/
 │   └── support/
+│
+├── evidencias/
+│   ├── cobertura-unitarias.txt
+│   ├── cypress-ejecucion.txt
+│   └── reporte-cobertura.zip
 │
 ├── server/
 │   └── graphql-server.js
@@ -258,11 +287,12 @@ Exp3_S8_Florencia_Morice/
 ├── public/
 │
 ├── src/
+│   ├── app/
 │   ├── components/
-│   ├── data/
+│   ├── features/
+│   │   └── biblioteca/
 │   ├── mocks/
 │   ├── pages/
-│   ├── services/
 │   ├── App.js
 │   ├── App.css
 │   ├── App.test.js
@@ -279,5 +309,14 @@ Exp3_S8_Florencia_Morice/
 └── README.md
 ```
 
+## Repositorio
 
-Proyecto académico desarrollado para la asignatura **Desarrollo Frontend II, Semana 8**.
+El proyecto forma parte del repositorio de la asignatura Desarrollo Frontend II:
+
+https://github.com/fmorice/Frontend-2
+
+Carpeta correspondiente a Semana 9:
+
+https://github.com/fmorice/Frontend-2/tree/main/Exp3_S9_Florencia_Morice
+
+Proyecto académico desarrollado para la asignatura Desarrollo Frontend II, Semana 9.
