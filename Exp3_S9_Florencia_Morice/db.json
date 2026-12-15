@@ -1,0 +1,199 @@
+{
+  "libros": [
+    {
+      "id": 1,
+      "titulo": "El jardín de las lunas",
+      "autor": "Clara Montes",
+      "isbn": "9780000000019",
+      "genero": "Fantasía",
+      "descripcion": "Una aprendiz de cartógrafa descubre un jardín que cambia con cada fase lunar.",
+      "totalCopias": 4
+    },
+    {
+      "id": 2,
+      "titulo": "La torre de cristal verde",
+      "autor": "Nicolás Arce",
+      "isbn": "9780000000026",
+      "genero": "Fantasía",
+      "descripcion": "Dos hermanos buscan el origen de una torre que aparece al amanecer.",
+      "totalCopias": 3
+    },
+    {
+      "id": 3,
+      "titulo": "El mapa de los susurros",
+      "autor": "Irene Valdés",
+      "isbn": "9780000000033",
+      "genero": "Fantasía",
+      "descripcion": "Un mapa antiguo guía a su lectora por caminos que solo existen en los cuentos.",
+      "totalCopias": 5
+    },
+    {
+      "id": 4,
+      "titulo": "Órbita de papel",
+      "autor": "Mateo Ríos",
+      "isbn": "9780000000040",
+      "genero": "Ciencia ficción",
+      "descripcion": "La tripulación de una estación remota recibe mensajes fechados cien años en el futuro.",
+      "totalCopias": 2
+    },
+    {
+      "id": 5,
+      "titulo": "El archivo de las estrellas",
+      "autor": "Lucía Beltrán",
+      "isbn": "9780000000057",
+      "genero": "Ciencia ficción",
+      "descripcion": "Una archivista reconstruye la historia de una colonia a partir de sus registros orbitales.",
+      "totalCopias": 4
+    },
+    {
+      "id": 6,
+      "titulo": "Mañana en Europa",
+      "autor": "Tomás Neri",
+      "isbn": "9780000000064",
+      "genero": "Ciencia ficción",
+      "descripcion": "Un equipo de exploración despierta en una luna oceánica con una misión inesperada.",
+      "totalCopias": 3
+    },
+    {
+      "id": 7,
+      "titulo": "La última llave del puerto",
+      "autor": "Elena Prado",
+      "isbn": "9780000000071",
+      "genero": "Misterio",
+      "descripcion": "Una restauradora investiga la desaparición de una llave vinculada a un viejo muelle.",
+      "totalCopias": 3
+    },
+    {
+      "id": 8,
+      "titulo": "Sombras en la estación",
+      "autor": "Bruno Salvatierra",
+      "isbn": "9780000000088",
+      "genero": "Misterio",
+      "descripcion": "Una viajera reconstruye una noche de sucesos extraños en una estación casi vacía.",
+      "totalCopias": 2
+    },
+    {
+      "id": 9,
+      "titulo": "El reloj de la plaza",
+      "autor": "Marina Soler",
+      "isbn": "9780000000095",
+      "genero": "Misterio",
+      "descripcion": "El relojero del pueblo intenta resolver quién detuvo el reloj la noche del festival.",
+      "totalCopias": 4
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Ana Rivera",
+      "correo": "ana.rivera@example.test"
+    },
+    {
+      "id": 2,
+      "nombre": "Diego Luna",
+      "correo": "diego.luna@example.test"
+    },
+    {
+      "id": 3,
+      "nombre": "Sofía Campos",
+      "correo": "sofia.campos@example.test"
+    },
+    {
+      "id": 4,
+      "nombre": "Leo Méndez",
+      "correo": "leo.mendez@example.test"
+    },
+    {
+      "id": 5,
+      "nombre": "Valentina Cruz",
+      "correo": "valentina.cruz@example.test"
+    },
+    {
+      "id": 6,
+      "nombre": "Marco Vega",
+      "correo": "marco.vega@example.test"
+    }
+  ],
+  "prestamos": [
+    {
+      "id": 1,
+      "libroId": 1,
+      "usuarioId": 1,
+      "fechaPrestamo": "2026-12-01",
+      "fechaDevolucion": "2026-12-29",
+      "estado": "prestado"
+    },
+    {
+      "id": 2,
+      "libroId": 2,
+      "usuarioId": 2,
+      "fechaPrestamo": "2026-12-05",
+      "fechaDevolucion": "2027-01-02",
+      "estado": "prestado"
+    },
+    {
+      "id": 3,
+      "libroId": 3,
+      "usuarioId": 3,
+      "fechaPrestamo": "2026-08-03",
+      "fechaDevolucion": "2026-08-24",
+      "estado": "devuelto"
+    },
+    {
+      "id": 4,
+      "libroId": 4,
+      "usuarioId": 4,
+      "fechaPrestamo": "2026-09-10",
+      "fechaDevolucion": "2026-10-01",
+      "estado": "devuelto"
+    },
+    {
+      "id": 5,
+      "libroId": 5,
+      "usuarioId": 5,
+      "fechaPrestamo": "2026-12-08",
+      "fechaDevolucion": "2027-01-05",
+      "estado": "prestado"
+    },
+    {
+      "id": 6,
+      "libroId": 6,
+      "usuarioId": 6,
+      "fechaPrestamo": "2026-07-14",
+      "fechaDevolucion": "2026-08-04",
+      "estado": "devuelto"
+    },
+    {
+      "id": 7,
+      "libroId": 1,
+      "usuarioId": 2,
+      "fechaPrestamo": "2026-06-02",
+      "fechaDevolucion": "2026-06-23",
+      "estado": "devuelto"
+    },
+    {
+      "id": 8,
+      "libroId": 7,
+      "usuarioId": 1,
+      "fechaPrestamo": "2026-12-10",
+      "fechaDevolucion": "2027-01-07",
+      "estado": "prestado"
+    },
+    {
+      "id": 9,
+      "libroId": 8,
+      "usuarioId": 3,
+      "fechaPrestamo": "2026-05-20",
+      "fechaDevolucion": "2026-06-10",
+      "estado": "devuelto"
+    },
+    {
+      "id": 10,
+      "libroId": 9,
+      "usuarioId": 4,
+      "fechaPrestamo": "2026-12-12",
+      "fechaDevolucion": "2027-01-09",
+      "estado": "prestado"
+    }
+  ]
+}

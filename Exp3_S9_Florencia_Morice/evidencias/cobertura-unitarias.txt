@@ -1,0 +1,61 @@
+
+> fitness-exp3-s8-florencia-morice@1.0.0 test
+> react-scripts test --coverage --watchAll=false --runInBand
+
+  console.error
+    GET http://localhost:3001/libros net::ERR_FAILED
+
+      at FetchInterceptor.<anonymous> (node_modules/@mswjs/interceptors/src/interceptors/fetch/index.ts:91:17)
+      at step (node_modules/@mswjs/interceptors/lib/interceptors/fetch/index.js:59:23)
+      at Object.next (node_modules/@mswjs/interceptors/lib/interceptors/fetch/index.js:40:53)
+      at fulfilled (node_modules/@mswjs/interceptors/lib/interceptors/fetch/index.js:31:58)
+
+PASS src/App.test.js
+  ✓ muestra el título principal de la biblioteca en el inicio (48 ms)
+  ✓ permite navegar desde el inicio al catálogo (43 ms)
+  ✓ carga y muestra los nueve libros del catálogo (162 ms)
+  ✓ muestra autor, ISBN y disponibilidad de los libros (36 ms)
+  ✓ permite filtrar el catálogo por género (56 ms)
+  ✓ limita a diez los libros mostrados por género (59 ms)
+  ✓ muestra un mensaje cuando ocurre un error al cargar el catálogo y permite reintentar (53 ms)
+  ✓ permite abrir el detalle de un libro desde el catálogo (50 ms)
+  ✓ muestra los detalles y los préstamos activos de un libro mediante GraphQL (20 ms)
+  ✓ muestra los préstamos y los datos de los usuarios (20 ms)
+  ✓ muestra la página 404 para una ruta desconocida (9 ms)
+  ✓ muestra LoadingMessage con su texto predeterminado (2 ms)
+  ✓ no muestra ApiNotice cuando no existe un error
+  ✓ muestra ApiNotice para el error connection (4 ms)
+  ✓ muestra ApiNotice para el error http (4 ms)
+  ✓ muestra ApiNotice para el error response (4 ms)
+
+---------------------------|---------|----------|---------|---------|-----------------------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                 
+---------------------------|---------|----------|---------|---------|-----------------------------------
+All files                  |   81.37 |    55.92 |   89.28 |   82.79 |                                   
+ src                       |   15.38 |        0 |      50 |   15.38 |                                   
+  App.js                   |     100 |      100 |     100 |     100 |                                   
+  index.js                 |       0 |      100 |     100 |       0 | 10-22                             
+  reportWebVitals.js       |       0 |        0 |       0 |       0 | 1-8                               
+ src/app                   |       0 |      100 |     100 |       0 |                                   
+  store.js                 |       0 |      100 |     100 |       0 | 4                                 
+ src/components            |     100 |      100 |     100 |     100 |                                   
+  Feedback.js              |     100 |      100 |     100 |     100 |                                   
+  SiteFooter.js            |     100 |      100 |     100 |     100 |                                   
+  SiteHeader.js            |     100 |      100 |     100 |     100 |                                   
+ src/features/biblioteca   |     100 |       20 |     100 |     100 |                                   
+  bibliotecaSlice.js       |     100 |       20 |     100 |     100 | 16                                
+ src/mocks                 |   94.73 |       75 |     100 |   94.73 |                                   
+  handlers.js              |   94.44 |       75 |     100 |   94.44 | 27                                
+  server.js                |     100 |      100 |     100 |     100 |                                   
+ src/pages                 |   83.87 |    56.06 |   88.88 |   86.23 |                                   
+  DestinationDetailPage.js |   71.64 |    45.65 |      75 |   74.13 | 56,62-63,76,82,86,100-106,112,122 
+  DestinationsPage.js      |   97.87 |    76.31 |     100 |   97.77 | 50                                
+  HomePage.js              |     100 |      100 |     100 |     100 |                                   
+  LoansPage.js             |   87.17 |       50 |   83.33 |    90.9 | 26,42,53                          
+  NotFoundPage.js          |     100 |      100 |     100 |     100 |                                   
+---------------------------|---------|----------|---------|---------|-----------------------------------
+Test Suites: 1 passed, 1 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        1.399 s, estimated 2 s
+Ran all test suites.
