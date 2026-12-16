@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Frontend-2/Exp3_S9_Florencia_Morice/static/css/main.f24d9103.css",
+    "main.js": "/Frontend-2/Exp3_S9_Florencia_Morice/static/js/main.a1dfc44c.js",
+    "static/js/453.fd151b68.chunk.js": "/Frontend-2/Exp3_S9_Florencia_Morice/static/js/453.fd151b68.chunk.js",
+    "index.html": "/Frontend-2/Exp3_S9_Florencia_Morice/index.html",
+    "main.f24d9103.css.map": "/Frontend-2/Exp3_S9_Florencia_Morice/static/css/main.f24d9103.css.map",
+    "main.a1dfc44c.js.map": "/Frontend-2/Exp3_S9_Florencia_Morice/static/js/main.a1dfc44c.js.map",
+    "453.fd151b68.chunk.js.map": "/Frontend-2/Exp3_S9_Florencia_Morice/static/js/453.fd151b68.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f24d9103.css",
+    "static/js/main.a1dfc44c.js"
+  ]
+}
