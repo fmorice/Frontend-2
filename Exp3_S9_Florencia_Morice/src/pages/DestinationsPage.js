@@ -8,11 +8,9 @@ import {
   setLoading,
 } from '../features/biblioteca/bibliotecaSlice';
 
-const apiBaseUrl = (process.env.REACT_APP_REST_API_URL || 'http://localhost:3001')
-  .replace(/\/entrenamientos\/?$/, '')
-  .replace(/\/$/, '');
-
 const genres = ['Fantasía', 'Ciencia ficción', 'Misterio'];
+const publicUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const apiBaseUrl = `${publicUrl}/api`;
 
 export default function DestinationsPage() {
   const dispatch = useDispatch();

@@ -30,6 +30,9 @@ const libroDetailsQuery = `
   }
 `;
 
+const publicUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const apiBaseUrl = `${publicUrl}/api`;
+
 export default function DestinationDetailPage() {
   const { id } = useParams();
   const [book, setBook] = useState(null);
@@ -51,7 +54,7 @@ export default function DestinationDetailPage() {
 
     const loadBook = async () => {
       try {
-        const booksResponse = await fetch('http://localhost:3001/libros');
+        const booksResponse = await fetch(`${apiBaseUrl}/libros`);
         if (!booksResponse.ok) {
           throw new Error(`La consulta REST respondió con HTTP ${booksResponse.status}.`);
         }
@@ -64,7 +67,7 @@ export default function DestinationDetailPage() {
         }
         if (active) setBook(selectedBook);
 
-        const detailsResponse = await fetch('http://localhost:4000/graphql', {
+        const detailsResponse = await fetch(`${publicUrl}/graphql`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

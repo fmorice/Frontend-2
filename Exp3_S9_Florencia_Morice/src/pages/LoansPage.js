@@ -3,6 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { LoadingMessage } from '../components/Feedback';
 import { setBibliotecaData, setError, setLoading } from '../features/biblioteca/bibliotecaSlice';
 
+const publicUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const apiBaseUrl = `${publicUrl}/api`;
+
 export default function LoansPage() {
   const dispatch = useDispatch();
   const { libros, usuarios, prestamos, loading, error } = useSelector((state) => state.biblioteca);
@@ -16,9 +19,9 @@ export default function LoansPage() {
 
       try {
         const [booksResponse, usersResponse, loansResponse] = await Promise.all([
-          fetch('http://localhost:3001/libros'),
-          fetch('http://localhost:3001/usuarios'),
-          fetch('http://localhost:3001/prestamos'),
+          fetch(`${apiBaseUrl}/libros`),
+          fetch(`${apiBaseUrl}/usuarios`),
+          fetch(`${apiBaseUrl}/prestamos`),
         ]);
         const failedResponse = [booksResponse, usersResponse, loansResponse]
           .find((response) => !response.ok);

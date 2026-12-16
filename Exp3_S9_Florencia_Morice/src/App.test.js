@@ -9,6 +9,8 @@ import database from '../db.json';
 import { ApiNotice, LoadingMessage } from './components/Feedback';
 import App from './App';
 
+const apiBaseUrl = `${(process.env.PUBLIC_URL || '').replace(/\/$/, '')}/api`;
+
 function createTestStore() {
   return configureStore({
     reducer: {
@@ -142,7 +144,7 @@ test('limita a diez los libros mostrados por género', async () => {
   }));
 
   server.use(
-    rest.get('http://localhost:3001/libros', (req, res, ctx) =>
+    rest.get(`${apiBaseUrl}/libros`, (req, res, ctx) =>
       res(ctx.json(manyBooks))
     )
   );
@@ -169,7 +171,7 @@ test('muestra un mensaje cuando ocurre un error al cargar el catálogo y permite
   let attempts = 0;
 
   server.use(
-    rest.get('http://localhost:3001/libros', (req, res, ctx) => {
+    rest.get(`${apiBaseUrl}/libros`, (req, res, ctx) => {
       attempts += 1;
 
       if (attempts === 1) {

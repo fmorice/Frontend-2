@@ -1,18 +1,20 @@
-import { rest, graphql } from 'msw';
-import database from '../../db.json';
+import { graphql, rest } from 'msw';
+import database from './database.json';
 
-const graphqlApi = graphql.link('http://localhost:4000/graphql');
+const publicUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const apiBaseUrl = `${publicUrl}/api`;
+const graphqlApi = graphql.link(`${publicUrl}/graphql`);
 
 const handlers = [
-  rest.get('http://localhost:3001/libros', (req, res, ctx) => {
+  rest.get(`${apiBaseUrl}/libros`, (req, res, ctx) => {
     return res(ctx.status(200), ctx.json(database.libros));
   }),
 
-  rest.get('http://localhost:3001/usuarios', (req, res, ctx) => {
+  rest.get(`${apiBaseUrl}/usuarios`, (req, res, ctx) => {
     return res(ctx.status(200), ctx.json(database.usuarios));
   }),
 
-  rest.get('http://localhost:3001/prestamos', (req, res, ctx) => {
+  rest.get(`${apiBaseUrl}/prestamos`, (req, res, ctx) => {
     return res(ctx.status(200), ctx.json(database.prestamos));
   }),
 
